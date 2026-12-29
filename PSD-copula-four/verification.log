@@ -1,0 +1,41 @@
+Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+=== FourPointScalar ===
+/workspace/scratch/e0a4667e19ca/fourpoint-work/deliverable/.verify.arI3nf/FourPointScalar.lean:11:5: warning: unused variable `ht`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e0a4667e19ca/fourpoint-work/deliverable/.verify.arI3nf/FourPointScalar.lean:11:31: warning: unused variable `hy`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e0a4667e19ca/fourpoint-work/deliverable/.verify.arI3nf/FourPointScalar.lean:105:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/e0a4667e19ca/fourpoint-work/deliverable/.verify.arI3nf/FourPointScalar.lean:112:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/e0a4667e19ca/fourpoint-work/deliverable/.verify.arI3nf/FourPointScalar.lean:122:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FourPointCertificate.four_variance_score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointCertificate.psd_count_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointCertificate.normalized_nsd_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointCertificate.nsd_scalar_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointCertificate.psd_scalar_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FourPointProduct ===
+'FourPointProduct.iid4_disjoint_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.iid4_overlap_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.nest4_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.iid_perm_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.perm4_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FourPointMoments ===
+/workspace/scratch/e0a4667e19ca/fourpoint-work/deliverable/.verify.arI3nf/FourPointMoments.lean:30:0: warning: automatically included section variable(s) unused in theorem 'FourPointProduct.edge_flip':
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Ω] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'FourPointProduct.actual_iid_moment_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FourPointCount ===
+'FourPointProduct.actual_four_three_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FourPointPSD ===
+'FourPointProduct.fourLaw_actual_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.fourLawNested_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.pi4_injective_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.threeEndProb_eq_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPointProduct.psd_four_iid_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN CLEAN BUILD PASSED
+Source + compiler scan passed.

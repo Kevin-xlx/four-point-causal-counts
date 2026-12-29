@@ -12,6 +12,8 @@ A small change to the observation recovers what these tests miss. When exactly t
 
 These are AI-assisted research drafts. The simultaneous proof uses a finite rational certificate and an analytic argument. The nine-point proof has no Lean formalization. The notes have not been peer reviewed. Priority is unconfirmed. If the separate laws through a finite cutoff force independence, that cutoff must be at least **ten**. It is open here whether such a cutoff exists or whether one nonuniform density can match every size.
 
+**What if only the four-point count law is available?** Under the same PSD assumption, its total variation distance from the uniform-permutation count law is at least 16 times the integrated squared CDF discrepancy. The [four-point proof](four-point-psd.md) recovers the three-point endpoint probability from two moments. The [Lean verification](PSD-copula-four/README.md) covers the actual fourfold iid law.
+
 ## Reading guide
 
 | Note | Result |
