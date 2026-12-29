@@ -2,7 +2,9 @@
 
 Sample four independent events by volume in a two-dimensional causal diamond. Keep the number of causally comparable pairs among the six pairs. There are smooth curved metrics for which this count has exactly the same distribution as in flat spacetime.
 
-This note gives a local analytic construction and an exact-arithmetic check of its coefficients. The calculation was developed with OpenAI Codex. The result concerns a single diamond and its normalized volume measure. The literature search was preliminary, and priority remains open.
+This note gives a local analytic construction and an exact-arithmetic check of its coefficients. The calculation was developed with OpenAI Codex. The result concerns a single diamond and its normalized volume measure. Priority remains open.
+
+A separate construction matches all eleven [five-point comparable-pair count probabilities](five-point.md). That note also records the closest prior work found in the literature search.
 
 ## Setup
 
