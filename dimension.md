@@ -22,12 +22,12 @@ $$
 
 are algebraically independent over $\mathbb R$, and every other probability for these sample sizes is a polynomial in them. In fact their attainable vectors contain a nonempty open subset of $\mathbb R^{\sum_{n=2}^N s_n}$, even for smooth positive densities with uniform marginals arbitrarily close to the uniform density.
 
-| Sample size $n$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| New coordinates $s_n$ | 0 | 1 | 1 | 3 | 4 | 7 | 9 |
-| Cumulative dimension | 0 | 1 | 2 | 5 | 9 | 16 | 25 |
+| Sample size $n$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| New coordinates $s_n$ | 0 | 1 | 1 | 3 | 4 | 7 | 9 | 13 | 16 |
+| Cumulative dimension | 0 | 1 | 2 | 5 | 9 | 16 | 25 | 38 | 54 |
 
-The dimension describes the full collection of attainable laws. Full rank somewhere need not place a given target in the interior. The [simultaneous construction](simultaneous.md) proves interiority at the flat vector through size eight within the reflected class. The first part of the proof alone suffices to check a proposed match to a target.
+The dimension describes the full collection of attainable laws. Full rank somewhere need not place a given target in the interior. The [nine-point construction](nine-point.md) proves interiority at the flat vector through size nine within the reflected class. The first part of the proof alone suffices to check a proposed match to a target.
 
 ## Why the listed probabilities suffice
 

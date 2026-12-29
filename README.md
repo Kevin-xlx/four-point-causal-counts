@@ -1,22 +1,24 @@
-# Inversion counts through eight points do not detect flatness
+# Inversion counts through nine points do not detect flatness
 
-[中文概览](README.zh-CN.md) · [Main proof](simultaneous.md) · [Exact certificate](verify_simultaneous.py) · [One extra bit](sharp.md)
+[中文概览](README.zh-CN.md) · [Main proof](nine-point.md) · [Exact certificate](verify_nine.py) · [One extra bit](sharp.md)
 
-Sample points independently from a smooth density on a square. Sort them by their first coordinate, rank their second coordinates and count inversions. If the count has exactly the same distribution as for a uniformly random permutation at **every sample size from two through eight**, must the coordinates be independent?
+Sample points independently from a smooth density on a square. Sort them by their first coordinate, rank their second coordinates and count inversions. If the count has exactly the same distribution as for a uniformly random permutation at **every sample size from two through nine**, must the coordinates be independent?
 
-**No.** A single positive polynomial density with uniform marginals passes all seven tests. It can be arbitrarily close to the uniform density while remaining nonuniform. In a two-dimensional causal diamond this gives a curved metric with the flat laws for the number of comparable pairs.
+**No.** A single positive polynomial density of degree at most twelve in each variable has uniform marginals and passes all eight tests. It can be arbitrarily close to the uniform density while remaining nonuniform. In a two-dimensional causal diamond this gives a curved metric with the flat laws for the number of comparable pairs.
 
-A small change to the observation recovers what these tests miss. When exactly three of the six pairs among four points are comparable, record whether the first three sampled points are all comparable or all incomparable. Given a flat four-point count law, the conditional probability is at least $1/6$, with equality exactly at independence. Here the triple belongs to the same four-point sample. The seven count laws above are separate distributions.
+A small change to the observation recovers what these tests miss. When exactly three of the six pairs among four points are comparable, record whether the first three sampled points are all comparable or all incomparable. Given a flat four-point count law, the conditional probability is at least $1/6$, with equality exactly at independence. Here the triple belongs to the same four-point sample. The eight count laws above are separate distributions.
 
-These are AI-assisted research drafts. The simultaneous proof uses a finite rational certificate and an analytic argument. The proofs have not been formalized in Lean or peer reviewed. Priority is unconfirmed. We leave the nine-point and all-sizes questions open here.
+These are AI-assisted research drafts. The simultaneous proof uses a finite rational certificate and an analytic argument. The proofs have not been formalized in Lean or peer reviewed. Priority is unconfirmed. If the separate laws through a finite cutoff force independence, that cutoff must be at least **ten**. It is open here whether such a cutoff exists or whether one nonuniform density can match every size.
 
 ## Reading guide
 
 | Note | Result |
 | --- | --- |
-| [Simultaneous construction](simultaneous.md) | A regular solution of 25 equations. Every nearby vector of the 25 reflected count coordinates is attainable. |
+| [Nine-point construction](nine-point.md) | A regular solution of 38 equations, including a quartic constraint. The uniform laws lie in the interior of the reflected region. |
+| [Prescribed permutation entries](pins.md) | An exact threshold for uniform inversion residues after any fixed number of pins, with a diagonal form for the completion matrices. |
+| [Eight-point construction](simultaneous.md) | A regular solution of 25 equations. Every nearby vector of the 25 reflected count coordinates is attainable. |
 | [Independent probabilities](dimension.md) | For any finite cutoff, exact dimension and polynomial reconstruction of the count laws, with and without reflection symmetry. |
-| [Nested statistic](sharp.md) | A sum of squares for the eight-pattern event of Chan et al. The smallest excess at rectangle discrepancy $d$ has order $d^3/\log^2(e/d)$ even with all seven count laws fixed. |
+| [Nested statistic](sharp.md) | A sum of squares for the eight-pattern event of Chan et al. The smallest excess at rectangle discrepancy $d$ has order $d^3/\log^2(e/d)$ even with all eight count laws fixed, by the [nine-point extension](sharp-nine.md). |
 | [Full rank distributions](tv.md) | Sharp order for the minimum total variation from uniformity at any fixed size at least four. |
 | [Box discrepancy](leveque.md) | A separate proof comparing worst box error with diaphony and average box errors in every fixed dimension, with matching constructions. |
 
@@ -27,19 +29,23 @@ The last two notes do not depend on the computer-assisted existence argument. Th
 Use Python 3.9 or newer with the standard library. Run from this directory without optimization flags.
 
 ~~~sh
-python3 -B verify_simultaneous.py
+python3 -B verify_nine.py
 python3 -B audit_coefficients.py
+python3 -B audit_quartic.py
+python3 -B verify_pins.py
+python3 -B verify_pin_matrix.py
+python3 -B verify_simultaneous.py
 python3 -B verify_sharp.py
 python3 -B verify_dimension.py
 python3 -B verify.py
 python3 -B verify_five.py
 ~~~
 
-The first script checks the rational contraction and matrix inequalities. The second compares every coefficient matrix with a second computation modulo 1,000,003. The next two exercise the identities and finite instances of the combinatorial arguments. The final two check the original examples. The analytic steps are in the notes.
+The first script checks the nine-point contraction bounds with rational arithmetic. The two audits independently check the coefficient matrices and the quartic value and gradient modulo 1,000,003. The next two scripts test the pinning formulas on 146,047 assignments and 1,079 small matrices. The remaining scripts reproduce the eight-point certificate, the nested statistic and dimension checks, and the original examples. The notes give the analytic arguments.
 
 ## Relation to earlier questions
 
-[Cooley, Kang and Pikhurko](https://arxiv.org/abs/2103.09114) study graphon reconstruction from the number of edges in random induced samples, a question of Vera T. Sós. Here the target comes from two independent coordinate rankings, the admissible models are smooth permutation measures, and the simultaneous construction has a finite cutoff. [Král’, Lee and Noel](https://arxiv.org/abs/2407.06869) use derivatives of pattern densities in their work on four-point forcing. Our construction uses two cubic equations in addition to the linear and quadratic terms. [Chan et al., Theorem 7](https://arxiv.org/abs/1909.11027) already established the qualitative forcing property of the eight-pattern event.
+[Cooley, Kang and Pikhurko](https://arxiv.org/abs/2103.09114) study graphon reconstruction from the number of edges in random induced samples, a question of Vera T. Sós. Here the target comes from two independent coordinate rankings, the admissible models are smooth permutation measures, and the simultaneous construction has a finite cutoff. [Král’, Lee and Noel](https://arxiv.org/abs/2407.06869) use derivatives of pattern densities in their work on four-point forcing. Our nine-point construction uses two cubic equations and a quartic equation in addition to linear and quadratic terms. [Chan et al., Theorem 7](https://arxiv.org/abs/1909.11027) already established the qualitative forcing property of the eight-pattern event.
 
 ## The original four-point example
 

@@ -58,7 +58,7 @@ def primitive(word):
 
 
 def scale(n):
-    # No product needs more than three polynomials of degree at most ten.
+    # The sum of the degrees is at most 30 in both certificates.
     return factorial(n+30)//factorial(n)
 
 
@@ -104,7 +104,7 @@ def residues(n, pins):
     return tuple(counts)
 
 
-def contract(n, weights, extra=None):
+def contract(n, weights, extra=None, width=5):
     """Quadratic form from two odd slots, optionally one prescribed even slot.
 
     weights maps (source positions, target ranks) to the total signed
@@ -113,16 +113,16 @@ def contract(n, weights, extra=None):
     """
     @cache
     def vector(axis, positions):
-        degrees = range(2, 11, 2) if axis == 0 else range(1, 10, 2)
+        degrees = range(2, 2*width+1, 2) if axis == 0 else range(1, 2*width, 2)
         tail = () if extra is None else (extra[axis],)
         return tuple(marked(n, positions, (i, j)+tail)
                      for i, j in product(degrees, repeat=2))
 
     # Group by source before taking outer products of the two moment vectors.
-    table = [[0]*25 for _ in range(25)]
+    table = [[0]*(width**2) for _ in range(width**2)]
     for left, targets in weights.items():
         u = vector(0, left)
-        v = [0]*25
+        v = [0]*(width**2)
         for right, count in targets.items():
             for l, x in enumerate(vector(1, right)):
                 v[l] += count*x
@@ -133,29 +133,30 @@ def contract(n, weights, extra=None):
                     row[l] += x*y
 
     def value(i, j):
-        return table[(i//5)*5 + j//5][(i % 5)*5 + j % 5]
-    return [[Q(value(i, j)+value(j, i), 2*scale(n)**2) for j in range(25)]
-            for i in range(25)]
+        return table[(i//width)*width + j//width][(i % width)*width + j % width]
+    return [[Q(value(i, j)+value(j, i), 2*scale(n)**2) for j in range(width**2)]
+            for i in range(width**2)]
 
 
-def ordinary(n):
+def ordinary(n, rows=ROWS, even=EVEN, width=5):
     """Rows of the linear and quadratic terms in n! times each probability."""
     pairs = tuple(combinations(range(n), 2))
-    weights = [{pair: {} for pair in pairs} for _ in range(ROWS[n])]
-    linear = [[0]*len(EVEN) for _ in weights]
-    single = {(i, a): marked(n, (i,), (a,)) for i in range(n) for a in (2, 4, 6)}
-    for p, k in low_inversions(tuple(range(n)), ROWS[n]):
-        for l, (a, b) in enumerate(EVEN):
+    weights = [{pair: {} for pair in pairs} for _ in range(rows[n])]
+    linear = [[0]*len(even) for _ in weights]
+    degrees = sorted({d for ab in even for d in ab})
+    single = {(i, a): marked(n, (i,), (a,)) for i in range(n) for a in degrees}
+    for p, k in low_inversions(tuple(range(n)), rows[n]):
+        for l, (a, b) in enumerate(even):
             linear[k][l] += sum(single[i, a]*single[p[i], b] for i in range(n))
         for i, j in pairs:
             row = weights[k][i, j]
             r = p[i], p[j]
             row[r] = row.get(r, 0) + 1
     for row, w in zip(linear, weights):
-        yield [Q(x, scale(n)**2) for x in row], contract(n, w)
+        yield [Q(x, scale(n)**2) for x in row], contract(n, w, width=width)
 
 
-def cubic(n):
+def cubic(n, special=SPECIAL, width=5):
     """Quadratic matrices for the derivatives in the two special directions."""
     for size in range(3):
         for src in combinations(range(n), size):
@@ -173,10 +174,10 @@ def cubic(n):
                 c0, _, c2 = residues(n, tuple(sorted(zip(src, dst))))
                 if c0 != c2:
                     targets[dst] = c0-c2
-    for direction in SPECIAL:
-        matrices = [(sign, contract(n, weights, (a, b))) for a, b, sign in direction]
-        yield [[sum(s*M[i][j] for s, M in matrices) for j in range(25)]
-               for i in range(25)]
+    for direction in special:
+        matrices = [(sign, contract(n, weights, (a, b), width)) for a, b, sign in direction]
+        yield [[sum(s*M[i][j] for s, M in matrices) for j in range(width**2)]
+               for i in range(width**2)]
 
 
 def dot(a, b):

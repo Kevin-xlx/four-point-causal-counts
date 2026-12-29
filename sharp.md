@@ -16,13 +16,13 @@ $$
 B-\frac1{24}\ \ge\ c\,\frac{d^3}{\log^2(e/d)}.
 $$
 
-For every sufficiently small prescribed $d>0$ there is a smooth density between $1/4$ and $2$ with exactly that discrepancy, flat count laws **simultaneously at every size from two through eight**, and
+For every sufficiently small prescribed $d>0$ there is a smooth density between $1/4$ and $2$ with exactly that discrepancy, flat count laws **simultaneously at every size from two through nine**, and
 
 $$
 B-\frac1{24}\ \le\ C_0\,\frac{d^3}{\log^2(e/d)}
 $$
 
-for an absolute $C_0$. This sharpness assertion uses the regular zero certified in [the simultaneous construction](simultaneous.md).
+for an absolute $C_0$. The argument below proves sharpness through eight using [the eight-point construction](simultaneous.md). The [extension through nine](sharp-nine.md) handles the additional quartic condition using the [nine-point certificate](nine-point.md).
 
 The lower bound under the four-point hypothesis applies to every permuton, meaning a probability measure $\mu$ on the unit square with both marginals uniform, including singular measures. Independent increasing transformations to uniform marginals preserve every count for continuous marginals. In the smooth positive metric setting, the uniform permuton means the original density factors into a function of each coordinate, exactly the flat case in the [four-point note](README.md).
 
