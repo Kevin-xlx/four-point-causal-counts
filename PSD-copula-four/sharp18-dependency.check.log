@@ -1,0 +1,72 @@
+Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+=== PSDWedge ===
+/workspace/scratch/e0a4667e19ca/fourpoint-work/PSD-copula-sharp18/.verify.nUNbJ3/PSDWedge.lean:182:0: warning: automatically included section variable(s) unused in theorem 'PSDWedge.gram_product':
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'PSDWedge.checkerboard_gram_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.primitive_pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.checkerboard_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.psd_centered_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.primitiveGram_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.cdfCellL2Sq_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.checkerboard_psd_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.Exact.nsd_wedge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.Exact.l4_sharp_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.Exact.nsd_density_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CheckerboardLimit ===
+'VoyagerCheckerboard.checkerboard_uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerCheckerboard.extreme_coupling_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerCheckerboard.centered_finite_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerCheckerboard.common_labels_cdf_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerCheckerboard.strictCDF_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerCheckerboard.integrated_discrepancy_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerCheckerboard.sharp18_checkerboard_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RankWedge ===
+
+=== GridWedgeProbability ===
+
+=== CDFBridge ===
+'PSDWedge.finite_cdf_integral_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CopulaCDF ===
+'PSDWedge.copula_cdf_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CopulaLabels ===
+'PSDWedge.gridLabel_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.cellMass_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CopulaPSD ===
+/workspace/scratch/e0a4667e19ca/fourpoint-work/PSD-copula-sharp18/.verify.nUNbJ3/CopulaPSD.lean:78:6: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'PSDWedge.copula_grid_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CopulaMain ===
+'PSDWedge.sharp18_copula_from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== IIDTriples ===
+
+=== IIDPermutation ===
+'VoyagerIID.iid_wedge_expectations_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== IIDRank ===
+'VoyagerIID.iid_rank_grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerIID.sharp18_iid_copula' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== InversionCount ===
+'PSDWedge.sharp18_inversion_count3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.inversionCount3_extreme_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDWedge.iid_inversion_extreme_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== SharpnessReal ===
+'VoyagerSharpness.sepIntegrate_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerSharpness.sharp_real_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerSharpness.sharp_real_discrepancy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoyagerSharpness.nsd_real_wedge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN BUILD PASSED
+Source scan passed: no sorry, admit, or axiom keywords.
