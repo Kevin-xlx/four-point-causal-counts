@@ -8,7 +8,9 @@ Sample points independently from a smooth density on a square. Sort them by thei
 
 A small change to the observation recovers what these tests miss. When exactly three of the six pairs among four points are comparable, record whether the first three sampled points are all comparable or all incomparable. Given a flat four-point count law, the conditional probability is at least $1/6$, with equality exactly at independence. Here the triple belongs to the same four-point sample. The eight count laws above are separate distributions.
 
-These are AI-assisted research drafts. The simultaneous proof uses a finite rational certificate and an analytic argument. The proofs have not been formalized in Lean or peer reviewed. Priority is unconfirmed. If the separate laws through a finite cutoff force independence, that cutoff must be at least **ten**. It is open here whether such a cutoff exists or whether one nonuniform density can match every size.
+**With positive definite dependence, three points suffice.** For interchangeable coordinates with nonnegative covariance for every common real test function, the combined probability of the two monotone triples is at least $1/3+18\int_{[0,1]^2}(C(x,y)-xy)^2\,dx\,dy$, where $C$ is the joint CDF with uniform marginals. The constant is sharp. See the [proof and contrasting examples](three-point.md) and [Lean 4 verification](PSD-copula-sharp18/README.md) of the inequality. This restriction is absent from the nine-point construction.
+
+These are AI-assisted research drafts. The simultaneous proof uses a finite rational certificate and an analytic argument. The nine-point proof has no Lean formalization. The notes have not been peer reviewed. Priority is unconfirmed. If the separate laws through a finite cutoff force independence, that cutoff must be at least **ten**. It is open here whether such a cutoff exists or whether one nonuniform density can match every size.
 
 ## Reading guide
 
