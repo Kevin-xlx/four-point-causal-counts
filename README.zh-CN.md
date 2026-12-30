@@ -1,74 +1,46 @@
-# 抽到九个点，仍然看不出两个坐标是否独立
+# 逆序数与独立性
 
-[English](README.md) · [主证明](nine-point.md) · [精确验算](verify_nine.py) · [多记录一位](sharp.md)
+[English](README.md) · [九点构造详解](docs/overview.zh-CN.md) · [四点稳定性](Signed-four/README.md) · [发布记录](https://github.com/Kevin-xlx/four-point-causal-counts/releases)
 
-把一个点的两个坐标想成同一个人在两场考试里的百分位。每次独立抽取 $n$ 个人，数一数有多少对人在两场考试中的先后次序相反，记为 $I_n$。如果两场成绩独立，第二场的名次相对于第一场就是均匀随机排列。
+把两个坐标看成一个人在两场考试中的百分位。独立抽取若干人，按第一场成绩排序，再数有多少对人在第二场的先后次序相反。假如知道这个数字每个取值的精确概率，能判断两场成绩是否独立吗？
 
-现在假设可以无限次重复实验，并且知道每一种逆序数出现的**精确概率**。样本量从 2 换到 9，所有结果都和独立时完全一致。能据此断言两场成绩独立吗？
+**一般情况下，知道二至九点的全部计数分布仍然不够。** [九点构造](docs/nine-point.md)给出同一个光滑、处处为正、边缘均匀的非独立密度。对每个样本量分别观察，它的逆序数分布都与独立情形完全一致。在二维因果菱形中，可比对数等于总对数减去逆序数。[最初的四点证明](docs/four-point.md#the-original-four-point-example)解释了几何联系。
 
-**仍然不能。** 这份研究稿构造了同一个光滑、处处为正、两个边缘均匀的非独立分布。它的密度在每个变量上次数至多为 12，却同时满足
+**加上交换对称性和固定的协方差符号，四点就够了。** 要求交换两个坐标后联合分布不变，并且对所有有界可测实函数 $f$，$\operatorname{Cov}(f(X),f(Y))$ 同时非负或同时非正。这里不要求联合分布有密度。
 
-$$
-\mathbb E z^{I_n}=\frac1{n!}\prod_{j=1}^n(1+z+\cdots+z^{j-1}),\qquad n=2,\ldots,9.
-$$
+## 已通过 Lean 验证的结果
 
-以 $n=9$ 为例，逆序数可以从 0 取到 36。上式同时给出全部 37 个概率。把各个样本量的分布分别记下来，仍会遗漏信息。
+令 $E=\int_{[0,1]^2}(C(x,y)-xy)^2\,dx\,dy$。四点逆序数有七种取值，记其概率向量与独立时的 $(1,3,5,6,5,3,1)/24$ 之间的总变差距离为 $\delta$，即各项绝对差之和的一半。
 
-## 加上正定依赖条件，三点就够了
+| 版本 | 交换对称条件下的结论 | 说明与源码 |
+| --- | --- | --- |
+| [signed9-v1](https://github.com/Kevin-xlx/four-point-causal-counts/releases/tag/signed9-v1) | 两种固定符号均有 $9E\le\delta$ | [定理说明](Signed-four/README.md) · [真实秩定理](Signed-four/SignedTerminal.lean) · [45 模块完整包](Signed-four/SignedFour-Lean-verified.zip) |
+| [psd16-v1](https://github.com/Kevin-xlx/four-point-causal-counts/releases/tag/psd16-v1) | 非负分支有更强的 $16E\le\delta$ | [证明](docs/four-point-psd.md) · [Lean](PSD-copula-four/README.md) |
+| [sharp18-v1](https://github.com/Kevin-xlx/four-point-causal-counts/releases/tag/sharp18-v1) | 非负分支的三点单调概率至少为 $1/3+18E$ | [证明与等号例子](docs/three-point.md) · [Lean](PSD-copula-sharp18/README.md) |
 
-若交换两个坐标不改变分布，并且对任意实平方可积函数 $h$ 都有 $\operatorname{Cov}(h(U),h(V))\ge0$，那么三人排名完全一致或完全相反的合计概率至少为
-$$
-\frac13+18\int_0^1\int_0^1(C(x,y)-xy)^2\,dx\,dy.
-$$
-这里 $C$ 是联合分布函数。常数 18 最优，合计概率等于 $1/3$ 就能判定独立。九点反例没有这个附加假设。[三点证明及反例](three-point.md)说明了为什么只要求交换对称仍不够。[Lean 源码和复现说明](PSD-copula-sharp18/README.md)覆盖主不等式。例子的实积分已核验，例子对应的概率测度构造未全部形式化。
+负半定指中心化协方差。早期四点版本只验证了负分支的标量步骤，现已在 signed9-v1 中完成真实四次独立抽样的证明。三点定理的例子构造另见正文。四点常数是否最优尚未确定。
 
-在相同的正定依赖条件下，只知道四点逆序数的七项概率也能判定独立性。它与均匀排列计数律的总变差距离至少是上述平方积分的 16 倍。[四点证明](four-point-psd.md)从四点计数的前两个矩恢复了三点极端事件的概率。[Lean 核验](PSD-copula-four/README.md)覆盖实际四次独立抽样的正半定结论。
+## 阅读路线
 
-## 哪一位信息会改变答案
+| 主题 | 研究笔记 | 复核 |
+| --- | --- | --- |
+| 反例 | [四点](docs/four-point.md#the-original-four-point-example) · [五点](docs/five-point.md) · [八点](docs/simultaneous.md) · [九点](docs/nine-point.md) | [有理数证书](scripts/verify_nine.py) · [系数](scripts/audit_coefficients.py) · [四阶项](scripts/audit_quartic.py) |
+| 计数约束 | [维数与重建](docs/dimension.md) · [固定排列条目](docs/pins.md) | [维数](scripts/verify_dimension.py) · [固定条目](scripts/verify_pins.py) · [矩阵](scripts/verify_pin_matrix.py) |
+| 增加观测信息 | [多记录一位](docs/sharp.md) · [九点推广](docs/sharp-nine.md) | [模式恒等式](scripts/verify_sharp.py) |
+| 偏差估计 | [完整排名分布](docs/tv.md) · [矩形偏差](docs/leveque.md) | 解析证明 |
 
-回到四人实验。六对人中恰有三对次序相反时，查看事先指定的前三人，记录他们在两场考试的排名是否完全一致或恰好相反。这个问题只需回答“是”或“否”。
+## 如何复现
 
-在四人逆序数分布已经和独立情形相同的前提下，这个条件概率至少为 **1/6**，而且只有独立时才恰好等于 **1/6**。因此上面的反例一定会露出差异。这里同一次实验中三人和四人的关联至关重要。
-
-[Chan 等人的定理 7](https://arxiv.org/abs/1909.11027)已经证明某八种四点排列的概率之和可以判定均匀性。[这份推导](sharp.md)把那八种排列和上述问题联系起来，给出平方和恒等式，并研究差异可以有多小。若 $d$ 表示所有轴平行矩形上概率与面积的最大绝对差，则最小概率差的量级为
-
-$$
-\frac{d^3}{\log^2(e/d)}.
-$$
-
-同时要求二至九点的计数分布全部匹配，[这个量级仍然可以达到](sharp-nine.md)。
-
-## 证明怎样从计算中得到
-
-1. **减少方程。** 把第一个坐标沿中线折叠，利用反射对称性和不同样本量的累积量关系，把二至九点的条件压缩成 38 个独立坐标。[维数证明](dimension.md)也给出了任意有限样本上限的公式。
-2. **找出四阶条件。** 七点和八点各有一条按逆序数除以 3 的余数分组的方程，在均匀分布处要算到三阶。九点时，即使指定任意三个位置的名次，其余六个人的 720 种排列仍然平均分到三个余数类中，每类 240 种。新方程要算到四阶。[一般定理](pins.md)给出了任意模数和指定位置个数下的精确门槛。
-3. **把候选解变成存在性证明。** 在移位勒让德多项式组成的密度族里，用有理数验证半径为 $10^{-14}$ 的盒子内存在压缩映射的不动点，并证明 38 条极限方程在该解处的雅可比矩阵可逆。解析隐函数定理随即给出一整族精确解。
-
-原来的几何问题也由此得到反例。在二维因果菱形的零坐标下，度量为 $g=-\rho(u,v)\,du\,dv$，可比对数为 $\binom n2-I_n$。在边缘均匀的归一化下，平坦性等价于 $\rho=1$。这里的密度非常数，因而给出非平坦度量。
-
-## 如何检查
-
-在仓库根目录用 Python 3.9 或更高版本运行，无需安装第三方库。
+在仓库根目录使用 Python 3.9 或更新版本，仅需标准库。请保留断言检查。
 
 ~~~sh
-python3 -B verify_nine.py
-python3 -B audit_coefficients.py
-python3 -B audit_quartic.py
-python3 -B verify_pins.py
-python3 -B verify_pin_matrix.py
-python3 -B verify_simultaneous.py
-python3 -B verify_sharp.py
-python3 -B verify_dimension.py
-python3 -B verify.py
-python3 -B verify_five.py
+python3 -B scripts/verify_nine.py
+python3 -B scripts/audit_coefficients.py
+python3 -B scripts/audit_quartic.py
 ~~~
 
-第一项检查九点证明的有理数证书。两项独立验算通过另一套积分公式和全排列枚举，在模 1,000,003 下核对系数、四阶项和全部 36 个偏导数。接着用 146,047 种固定方式和 1,079 个小矩阵检查组合公式。最后五项复核[八点证明](simultaneous.md)、嵌套统计量、维数公式和原先的四点、五点例子。连续性、隐函数定理和一般规模的论证见正文。
+[完整脚本清单](scripts/README.md)说明各项有限计算的作用。九点存在性证明还依赖正文中的解析论证，尚未形式化。复核四点符号定理时，请解压完整包，按包内 README 使用 Lean 4.19.0 与指定版本的 Mathlib。三个 Lean 目录及原始压缩包均保留发布时的路径。
 
-[完整排名分布](tv.md)和[多维矩形偏差](leveque.md)两份延伸笔记可独立阅读。后者比较最大矩形误差、傅里叶系数的加权平方和以及平均矩形误差，并构造达到所述量级的例子。
+[目录与旧路径对照](docs/README.md) · [原中文长文](docs/overview.zh-CN.md) · [完整四点解析证明](docs/four-point.md)
 
-## 还没解决什么
-
-如果逐个记录不同样本量的计数分布能在某个有限上限内判定独立性，那么这个上限**至少是 10**。是否存在这样的有限上限？能否找到同一个非独立分布，匹配任意大小的样本？即使每个有限上限都有各自的反例，也还要排除这些反例只能趋向均匀分布的可能。
-
-这些 AI 辅助研究稿尚未经过同行评审。九点构造未在 Lean 中形式化。文献比对的范围有限，首创性有待核实。
+这些研究稿由 AI 辅助完成，未经同行评议，优先权未确定。是否存在同一个非均匀分布，使所有样本量的逆序数分布都与独立情形一致，仍是这里的开放问题。
