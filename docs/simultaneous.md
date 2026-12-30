@@ -9,11 +9,11 @@ $$
 
 Here $I_n$ counts inversions of the second-coordinate ranks after sorting $n$ independent samples by their first coordinate. The same density works for all seven sample sizes. Such densities exist arbitrarily close to $1$ in every fixed smooth norm.
 
-The right side is the uniform law's generating polynomial, by inserting the next largest symbol at a uniform position. Equivalently, these examples have the usual Mahonian distributions. In the [metric setting](README.md), the number of comparable pairs is $\binom n2-I_n$, and the metrics are curved. This result concerns the separate marginal laws of the counts. A [nested statistic](sharp.md) distinguishes the examples already at four points.
+The right side is the uniform law's generating polynomial, by inserting the next largest symbol at a uniform position. Equivalently, these examples have the usual Mahonian distributions. In the [metric setting](four-point.md), the number of comparable pairs is $\binom n2-I_n$, and the metrics are curved. This result concerns the separate marginal laws of the counts. A [nested statistic](sharp.md) distinguishes the examples already at four points.
 
 There is a stronger local conclusion. Within the class symmetric under $u\mapsto 1-u$, the flat vector is an **interior point** in the 25 independent count coordinates through eight points. Its preimage contains smooth families of arbitrarily large finite dimension.
 
-This is a computer-assisted proof. The exact finite certificate is in [verify_simultaneous.py](verify_simultaneous.py). The reductions, contraction argument and use of the analytic implicit function theorem are given below.
+This is a computer-assisted proof. The exact finite certificate is in [verify_simultaneous.py](../scripts/verify_simultaneous.py). The reductions, contraction argument and use of the analytic implicit function theorem are given below.
 
 ## 1. Which equations to solve
 
@@ -56,7 +56,7 @@ $$
 
 over the unit intervals. With $\rho=1+w$, a term of degree $r$ fixes $r$ positions and their images. Its integral is independent of the remaining images. For $n=7,8$, after any pinning of at most two positions to distinct images, the numbers of completions in the three inversion residue classes are equal. Consequently every term of degree at most two vanishes in $R_n$, for arbitrary $w$.
 
-Here is a finite way to verify the cancellation. With zero-based ranks, choose the first image $k$ allowed by the pins. Delete that position and image, decrease later position indices by one and decrease ranks above $k$ by one. The first position contributes $k$ inversions. Sum the three-count vectors of the smaller problems shifted cyclically by $k$, starting from $(1,0,0)$ at size zero. The certificate checks all pins. At size seven it checks 882 two-position assignments and at size eight it checks 1,568. [verify_sharp.py](verify_sharp.py) also checks the needed differences by direct permutation enumeration.
+Here is a finite way to verify the cancellation. With zero-based ranks, choose the first image $k$ allowed by the pins. Delete that position and image, decrease later position indices by one and decrease ranks above $k$ by one. The first position contributes $k$ inversions. Sum the three-count vectors of the smaller problems shifted cyclically by $k$, starting from $(1,0,0)$ at size zero. The certificate checks all pins. At size seven it checks 882 two-position assignments and at size eight it checks 1,568. [verify_sharp.py](../scripts/verify_sharp.py) also checks the needed differences by direct permutation enumeration.
 
 ## 3. Perturbation and limiting system
 
@@ -143,6 +143,6 @@ For small fixed $t\ne0$ the parameter Jacobian remains invertible. Undoing the n
 
 ## Reproduction and limits
 
-Run **python3 verify_simultaneous.py** in the repository root. The inputs are the modes, the rational center, the index lists and the displayed inequalities. No floating-point root finder is required. [audit_coefficients.py](audit_coefficients.py) separately enumerates all permutations and uses the ordinary monomial integration formula modulo $1\,000\,003$ to catch implementation mistakes. The rational certificate carries the proof.
+Run **python3 scripts/verify_simultaneous.py** in the repository root. The inputs are the modes, the rational center, the index lists and the displayed inequalities. No floating-point root finder is required. [audit_coefficients.py](../scripts/audit_coefficients.py) separately enumerates all permutations and uses the ordinary monomial integration formula modulo $1\,000\,003$ to catch implementation mistakes. The rational certificate carries the proof.
 
 At nine points, the same residue cancellation persists even after pinning three positions, as checked in the final independent step of the main script. That residue equation has no cubic term at the uniform density. The [nine-point proof](nine-point.md) resolves this difficulty with a fourth-order calculation and a new regular zero. A single nonuniform density matching all sizes remains an open question here.

@@ -24,7 +24,7 @@ $$
 
 for an absolute $C_0$. The argument below proves sharpness through eight using [the eight-point construction](simultaneous.md). The [extension through nine](sharp-nine.md) handles the additional quartic condition using the [nine-point certificate](nine-point.md).
 
-The lower bound under the four-point hypothesis applies to every permuton, meaning a probability measure $\mu$ on the unit square with both marginals uniform, including singular measures. Independent increasing transformations to uniform marginals preserve every count for continuous marginals. In the smooth positive metric setting, the uniform permuton means the original density factors into a function of each coordinate, exactly the flat case in the [four-point note](README.md).
+The lower bound under the four-point hypothesis applies to every permuton, meaning a probability measure $\mu$ on the unit square with both marginals uniform, including singular measures. Independent increasing transformations to uniform marginals preserve every count for continuous marginals. In the smooth positive metric setting, the uniform permuton means the original density factors into a function of each coordinate, exactly the flat case in the [four-point note](four-point.md).
 
 ## From a nested count to a known forcing event
 
@@ -55,7 +55,7 @@ $$
 F=8B+\tfrac14\mathbb E(-1)^{N_4}+\tfrac34\tau^2.
 $$
 
-Thus the flat mean and parity alone imply $F=8B$. The full flat law additionally gives $\Pr(N_4=3)=1/4$. On the [four-point branch](README.md) this identity yields $B=1/24+t^2/13860+O(t^4)$.
+Thus the flat mean and parity alone imply $F=8B$. The full flat law additionally gives $\Pr(N_4=3)=1/4$. On the [four-point branch](four-point.md) this identity yields $B=1/24+t^2/13860+O(t^4)$.
 
 ## A sum of squares on the torus
 
@@ -194,7 +194,7 @@ $$
 \qquad n\in\{7,8\}.
 $$
 
-For clarity, the quadratic cancellation in these last two rows can also be checked independently of the polynomial family. Fix the two marked positions in the ordered-simplex expansion and their two distinct image ranks. The integral of the two perturbation factors is the same for every permutation with those images. For each such choice, the numbers of permutations with inversion count congruent to zero and to two modulo three are equal. The exhaustive check in [verify_sharp.py](verify_sharp.py) counts these completions for all $882+1568$ choices. Thus the entire quadratic term vanishes for arbitrary smooth perturbations.
+For clarity, the quadratic cancellation in these last two rows can also be checked independently of the polynomial family. Fix the two marked positions in the ordered-simplex expansion and their two distinct image ranks. The integral of the two perturbation factors is the same for every permutation with those images. For each such choice, the numbers of permutations with inversion count congruent to zero and to two modulo three are equal. The exhaustive check in [verify_sharp.py](../scripts/verify_sharp.py) counts these completions for all $882+1568$ choices. Thus the entire quadratic term vanishes for arbitrary smooth perturbations.
 
 Let $L$ bound the polynomial degree of $U_a,V_a$ in either coordinate. Take $K\ge N(L+1)$, for instance $K=88$ since $L\le10$ in the simultaneous construction. We will prove that for a sufficiently large fixed $M$, all large $m$, and every $0\le u\le1$, the corrected density
 
@@ -250,4 +250,4 @@ Here $\log(e/d)\asymp m$. This proves the matching upper bound. The positive dis
 
 ## Reproduce the finite checks
 
-Run **python3 verify_sharp.py** with the standard library. It checks the graph identities, the eight rank patterns and the quadratic cancellation in the two residue rows. It also compares the two sides of the sum of squares using exact rational integration on six checkerboard examples. Those examples are regression tests. The integral proof applies to every permuton.
+Run **python3 scripts/verify_sharp.py** with the standard library. It checks the graph identities, the eight rank patterns and the quadratic cancellation in the two residue rows. It also compares the two sides of the sum of squares using exact rational integration on six checkerboard examples. Those examples are regression tests. The integral proof applies to every permuton.
