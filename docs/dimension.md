@@ -6,7 +6,7 @@ $$
 D_n=\binom n2,\qquad P_n(z)=\mathbb E[z^{I_n}],\qquad p_{n,k}=[z^k]P_n(z).
 $$
 
-We take $P_0=P_1=1$. In the [causal diamond](README.md), the number of comparable pairs is $D_n-I_n$.
+We take $P_0=P_1=1$. In the [causal diamond](four-point.md), the number of comparable pairs is $D_n-I_n$.
 
 **Theorem.** Fix a finite cutoff $N\ge 2$. Define
 
@@ -163,6 +163,6 @@ Use these signed sums in the same Jacobian construction, placing the rectangles 
 
 ## Checks and context
 
-Run **python3 verify_dimension.py** to test the two signed constructions on every index through size seven. This checks their lowest powers by enumeration and their cancellation on every bipartition. A partition into more parts refines a bipartition. The proof above gives the result for every finite cutoff.
+Run **python3 scripts/verify_dimension.py** to test the two signed constructions on every index through size seven. This checks their lowest powers by enumeration and their cancellation on every bipartition. A partition into more parts refines a bipartition. The proof above gives the result for every finite cutoff.
 
 For comparison, [The dimension of the feasible region of pattern densities](https://www.journals.muni.cz/eurocomb/article/view/35599) studies the full pattern vector via Lyndon permutations. Here the entries sum all patterns with a common inversion number. The dimension of an image under that projection needs a separate argument.

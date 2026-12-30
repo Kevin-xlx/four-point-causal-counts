@@ -9,9 +9,9 @@ $$
 
 Here $I_n$ counts inversions of the second-coordinate ranks after sorting $n$ independent samples by their first coordinates. A single density works at all eight sizes. The equalities concern the individual laws. The [joint law of a nested pair of counts](sharp.md) already distinguishes the examples at four points.
 
-These densities exist arbitrarily close to $1$ in every fixed smooth norm. In the reflected class, the flat vector is an interior point in the 38 [independent count coordinates](dimension.md) through nine. Its preimage contains smooth families of arbitrarily large finite dimension. In the [causal diamond](README.md#setup), this gives curved metrics with the flat comparable-pair laws.
+These densities exist arbitrarily close to $1$ in every fixed smooth norm. In the reflected class, the flat vector is an interior point in the 38 [independent count coordinates](dimension.md) through nine. Its preimage contains smooth families of arbitrarily large finite dimension. In the [causal diamond](four-point.md#setup), this gives curved metrics with the flat comparable-pair laws.
 
-The new difficulty beyond [eight points](simultaneous.md) is a quartic equation. The [pinning theorem](pins.md) explains its order and the small matrices that compute it. We give a computer-assisted proof with a [rational certificate](verify_nine.py) and [integer tensor code](quartic_nine.py). The argument does not require convergence of a numerical search.
+The new difficulty beyond [eight points](simultaneous.md) is a quartic equation. The [pinning theorem](pins.md) explains its order and the small matrices that compute it. We give a computer-assisted proof with a [rational certificate](../scripts/verify_nine.py) and [integer tensor code](../scripts/quartic_nine.py). The argument does not require convergence of a numerical search.
 
 ## 1. The 38 equations
 
@@ -137,7 +137,7 @@ Here the argument of $F$ denotes the corresponding coefficient vector before fix
 
 ## 4. A rational box with a regular zero
 
-Let $x_0$ be the vector **NUM** divided by $10^{24}$ in the [checker](verify_nine.py). Fix the stated ten coordinates and take a closed box of radius $r=10^{-14}$ in the infinity norm on the 26 free coordinates. Compute
+Let $x_0$ be the vector **NUM** divided by $10^{24}$ in the [checker](../scripts/verify_nine.py). Fix the stated ten coordinates and take a closed box of radius $r=10^{-14}$ in the infinity norm on the 26 free coordinates. Compute
 
 $$
 J=[\widetilde L\mid D_u G(x_0)],\qquad
@@ -189,9 +189,9 @@ For a fixed sufficiently small nonzero $t$, invertibility persists and the row s
 Run the following in the repository root with Python 3.9 or newer and no third-party packages.
 
 ~~~sh
-python3 -B verify_nine.py
-python3 -B audit_coefficients.py
-python3 -B audit_quartic.py
+python3 -B scripts/verify_nine.py
+python3 -B scripts/audit_coefficients.py
+python3 -B scripts/audit_quartic.py
 ~~~
 
 The first script checks the rational certificate. The second enumerates all permutations through nine and checks the ordinary and cubic matrices by a separate integration formula modulo $1\,000\,003$. The third enumerates all 120 completions for each of the $51^2\cdot24$ four-pin assignments with no gap exceeding two, without reducing to five gaps. At a fixed dense input it compares the value and all 36 derivatives modulo the same prime. These modular tests are implementation checks. The existence proof uses the rational inequalities and the analytic arguments above.

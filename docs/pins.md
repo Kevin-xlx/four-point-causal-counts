@@ -186,7 +186,7 @@ Indeed let $J$ be the all-ones matrix and expand $\operatorname{per}_q(J+X)$. It
 
 ## Verification and related work
 
-Run **python3 verify_pins.py** with Python 3.9 or later. The [script](verify_pins.py) enumerates every pinning through size seven and computes the gcd across all relative orders directly by integer polynomial arithmetic. Run **python3 verify_pin_matrix.py** for a separate [test](verify_pin_matrix.py) of the rank and determinant formulas for all 1,079 blocks through size six, including the empty permutation, modulo 421. The proofs above apply at every size.
+Run **python3 scripts/verify_pins.py** with Python 3.9 or later. The [script](../scripts/verify_pins.py) enumerates every pinning through size seven and computes the gcd across all relative orders directly by integer polynomial arithmetic. Run **python3 scripts/verify_pin_matrix.py** for a separate [test](../scripts/verify_pin_matrix.py) of the rank and determinant formulas for all 1,079 blocks through size six, including the empty permutation, modulo 421. The proofs above apply at every size.
 
 The shuffle used here is the scalar case of the quantum shuffle product described by [Jian, Rosso and Zhang, p. 3](https://arxiv.org/pdf/0908.0083#page=3). The full matrix $(M_{a,b})$ on ordered $r$-tuples appears by taking all parameters equal in [Meljanac and Svrtan, Proposition 1.6.1](https://arxiv.org/pdf/math-ph/0304040#page=11) with letter multiplicities $(n-r,1,\ldots,1)$, omitting a zero multiplicity.
 

@@ -1,10 +1,10 @@
 # Five-point causal counts do not detect flatness either
 
-There are smooth curved metrics on a two-dimensional causal diamond whose count of comparable pairs among five independent volume samples has exactly the flat distribution. The construction here matches five-point counts. The [four-point construction](README.md) is a separate family.
+There are smooth curved metrics on a two-dimensional causal diamond whose count of comparable pairs among five independent volume samples has exactly the flat distribution. The construction here matches five-point counts. The [four-point construction](four-point.md) is a separate family.
 
 ## Density and four conditions
 
-In the same null coordinates and shifted Legendre notation as the [four-point note](README.md), take
+In the same null coordinates and shifted Legendre notation as the [four-point note](four-point.md), take
 
 $$
 \begin{aligned}
@@ -37,7 +37,7 @@ $$
 \frac{67}{134774640}(-44t^2-33th+36h^2).
 $$
 
-Run **python3 verify_five.py** to check these coefficients, the flat distribution and the count identities through degree two using exact rational arithmetic. The reflection and determinant arguments prove the count identities in every degree.
+Run **python3 scripts/verify_five.py** to check these coefficients, the flat distribution and the count identities through degree two using exact rational arithmetic. The reflection and determinant arguments prove the count identities in every degree.
 
 ## An analytic branch of curved examples
 

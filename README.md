@@ -1,146 +1,46 @@
-# Inversion counts through nine points do not detect flatness
+# Inversion counts and independence
 
-[中文概览](README.zh-CN.md) · [Main proof](nine-point.md) · [Exact certificate](verify_nine.py) · [One extra bit](sharp.md)
+[中文版](README.zh-CN.md) · [Nine-point construction](docs/nine-point.md) · [Signed stability](Signed-four/README.md) · [Releases](https://github.com/Kevin-xlx/four-point-causal-counts/releases)
 
-Sample points independently from a smooth density on a square. Sort them by their first coordinate, rank their second coordinates and count inversions. If the count has exactly the same distribution as for a uniformly random permutation at **every sample size from two through nine**, must the coordinates be independent?
+Draw independent pairs from a common distribution with uniform marginals. Sort by the first coordinate and count inversions in the ranks of the second. How much can the distribution of that single count reveal about dependence?
 
-**No.** A single positive polynomial density of degree at most twelve in each variable has uniform marginals and passes all eight tests. It can be arbitrarily close to the uniform density while remaining nonuniform. In a two-dimensional causal diamond this gives a curved metric with the flat laws for the number of comparable pairs.
+**Without a sign restriction, counts through nine can miss dependence.** One smooth, strictly positive, nonuniform density matches the independent count law at every sample size from 2 to 9. These are separate population distributions. In a two-dimensional causal diamond, the number of comparable pairs is the total number of pairs minus the inversion count. The [original geometric example](docs/four-point.md#the-original-four-point-example) explains the connection.
 
-A small change to the observation recovers what these tests miss. When exactly three of the six pairs among four points are comparable, record whether the first three sampled points are all comparable or all incomparable. Given a flat four-point count law, the conditional probability is at least $1/6$, with equality exactly at independence. Here the triple belongs to the same four-point sample. The eight count laws above are separate distributions.
+**With symmetry and a fixed covariance sign, four points suffice.** The seven probabilities of the four-point inversion count control the squared distance between the joint CDF and independence. The sign must hold for every bounded measurable real test function applied to both coordinates. The joint distribution must be invariant under exchanging coordinates. No joint density is required.
 
-**With positive definite dependence, three points suffice.** For interchangeable coordinates with nonnegative covariance for every common real test function, the combined probability of the two monotone triples is at least $1/3+18\int_{[0,1]^2}(C(x,y)-xy)^2\,dx\,dy$, where $C$ is the joint CDF with uniform marginals. The constant is sharp. See the [proof and contrasting examples](three-point.md) and [Lean 4 verification](PSD-copula-sharp18/README.md) of the inequality. This restriction is absent from the nine-point construction.
+## Lean-verified results
 
-These are AI-assisted research drafts. The simultaneous proof uses a finite rational certificate and an analytic argument. The nine-point proof has no Lean formalization. The notes have not been peer reviewed. Priority is unconfirmed. If the separate laws through a finite cutoff force independence, that cutoff must be at least **ten**. It is open here whether such a cutoff exists or whether one nonuniform density can match every size.
+Write $E=\int_{[0,1]^2}(C(x,y)-xy)^2\,dx\,dy$. Let $\delta$ be half the sum of the absolute differences between the four-point count probabilities and $(1,3,5,6,5,3,1)/24$.
 
-**What if only the four-point count law is available?** Under the same PSD assumption, its total variation distance from the uniform-permutation count law is at least 16 times the integrated squared CDF discrepancy. The [four-point proof](four-point-psd.md) recovers the three-point endpoint probability from two moments. The [Lean verification](PSD-copula-four/README.md) covers the actual fourfold iid law.
+| Release | Assumptions and conclusion | Read and reproduce |
+| --- | --- | --- |
+| [signed9-v1](https://github.com/Kevin-xlx/four-point-causal-counts/releases/tag/signed9-v1) | Symmetry and either fixed covariance sign imply $9E\le\delta$. | [Statement](Signed-four/README.md) · [Rank theorem](Signed-four/SignedTerminal.lean) · [45-module archive](Signed-four/SignedFour-Lean-verified.zip) |
+| [psd16-v1](https://github.com/Kevin-xlx/four-point-causal-counts/releases/tag/psd16-v1) | Under symmetry and nonnegative covariance, $16E\le\delta$. | [Proof](docs/four-point-psd.md) · [Lean](PSD-copula-four/README.md) |
+| [sharp18-v1](https://github.com/Kevin-xlx/four-point-causal-counts/releases/tag/sharp18-v1) | Under the same positive sign and symmetry, the probability of a monotone triple is at least $1/3+18E$. | [Proof and sharpness examples](docs/three-point.md) · [Lean](PSD-copula-sharp18/README.md) |
 
-## Reading guide
+The signed result includes the full negative branch for centered covariance. The earlier PSD release covers only a scalar step on that branch. The three-point inequality is formalized, with example constructions discussed separately. No optimality claim is made for the four-point constants.
 
-| Note | Result |
-| --- | --- |
-| [Nine-point construction](nine-point.md) | A regular solution of 38 equations, including a quartic constraint. The uniform laws lie in the interior of the reflected region. |
-| [Prescribed permutation entries](pins.md) | An exact threshold for uniform inversion residues after any fixed number of pins, with a diagonal form for the completion matrices. |
-| [Eight-point construction](simultaneous.md) | A regular solution of 25 equations. Every nearby vector of the 25 reflected count coordinates is attainable. |
-| [Independent probabilities](dimension.md) | For any finite cutoff, exact dimension and polynomial reconstruction of the count laws, with and without reflection symmetry. |
-| [Nested statistic](sharp.md) | A sum of squares for the eight-pattern event of Chan et al. The smallest excess at rectangle discrepancy $d$ has order $d^3/\log^2(e/d)$ even with all eight count laws fixed, by the [nine-point extension](sharp-nine.md). |
-| [Full rank distributions](tv.md) | Sharp order for the minimum total variation from uniformity at any fixed size at least four. |
-| [Box discrepancy](leveque.md) | A separate proof comparing worst box error with diaphony and average box errors in every fixed dimension, with matching constructions. |
+## Research notes and certificates
 
-The last two notes do not depend on the computer-assisted existence argument. The original [four-point calculation](#the-original-four-point-example) and [five-point calculation](five-point.md) use separate families and are useful smaller examples.
+| Topic | Notes | Checks |
+| --- | --- | --- |
+| Counterexamples | [Four](docs/four-point.md#the-original-four-point-example) · [Five](docs/five-point.md) · [Eight](docs/simultaneous.md) · [Nine](docs/nine-point.md) | [Rational certificate](scripts/verify_nine.py) · [Coefficient audit](scripts/audit_coefficients.py) · [Quartic audit](scripts/audit_quartic.py) |
+| Counting constraints | [Dimension and reconstruction](docs/dimension.md) · [Pinned permutations](docs/pins.md) | [Dimension](scripts/verify_dimension.py) · [Pins](scripts/verify_pins.py) · [Matrices](scripts/verify_pin_matrix.py) |
+| Forcing with extra information | [One extra bit](docs/sharp.md) · [Nine-point extension](docs/sharp-nine.md) | [Pattern identities](scripts/verify_sharp.py) |
+| Discrepancy | [Full ranks](docs/tv.md) · [Box discrepancy](docs/leveque.md) | Analytic proofs |
 
-## Reproduce the calculations
+## Reproduce the results
 
-Use Python 3.9 or newer with the standard library. Run from this directory without optimization flags.
+From the repository root, use Python 3.9 or newer with the standard library and assertions enabled.
 
 ~~~sh
-python3 -B verify_nine.py
-python3 -B audit_coefficients.py
-python3 -B audit_quartic.py
-python3 -B verify_pins.py
-python3 -B verify_pin_matrix.py
-python3 -B verify_simultaneous.py
-python3 -B verify_sharp.py
-python3 -B verify_dimension.py
-python3 -B verify.py
-python3 -B verify_five.py
+python3 -B scripts/verify_nine.py
+python3 -B scripts/audit_coefficients.py
+python3 -B scripts/audit_quartic.py
 ~~~
 
-The first script checks the nine-point contraction bounds with rational arithmetic. The two audits independently check the coefficient matrices and the quartic value and gradient modulo 1,000,003. The next two scripts test the pinning formulas on 146,047 assignments and 1,079 small matrices. The remaining scripts reproduce the eight-point certificate, the nested statistic and dimension checks, and the original examples. The notes give the analytic arguments.
+[All Python checks](scripts/README.md) cover the finite computations. The nine-point existence argument also uses analytic steps in the paper. It has no Lean formalization. For the signed theorem, extract the verified ZIP above and follow its README with Lean 4.19.0 and the pinned Mathlib checkout. The three original Lean directories and archived ZIPs retain their release paths.
 
-## Relation to earlier questions
+[Directory and legacy path guide](docs/README.md) · [Historical overview and full four-point proof](docs/four-point.md)
 
-[Cooley, Kang and Pikhurko](https://arxiv.org/abs/2103.09114) study graphon reconstruction from the number of edges in random induced samples, a question of Vera T. Sós. Here the target comes from two independent coordinate rankings, the admissible models are smooth permutation measures, and the simultaneous construction has a finite cutoff. [Král’, Lee and Noel](https://arxiv.org/abs/2407.06869) use derivatives of pattern densities in their work on four-point forcing. Our nine-point construction uses two cubic equations and a quartic equation in addition to linear and quadratic terms. [Chan et al., Theorem 7](https://arxiv.org/abs/1909.11027) already established the qualitative forcing property of the eight-pattern event.
-
-## The original four-point example
-
-Sample four independent events by volume in a two-dimensional causal diamond. Keep the number of causally comparable pairs among the six pairs. There are smooth curved metrics for which this count has exactly the same distribution as in flat spacetime.
-
-This note gives a local analytic construction and an exact-arithmetic check of its coefficients. The calculation was developed with OpenAI Codex. The result concerns a single diamond and its normalized volume measure. Priority remains open.
-
-A separate construction matches all eleven [five-point comparable-pair count probabilities](five-point.md). That note also records the closest prior work found in the literature search.
-
-## Setup
-
-Use null coordinates $(u,v)$ on $(0,1)^2$ and the metric $g=-\rho(u,v)\,du\,dv$ with $\rho>0$. Here $g_{uv}=g_{vu}=-\rho/2$. Two points are causally comparable when the two coordinates order them in the same way, up to ties of probability zero. The normalized volume density is $\rho/\int\rho$. The curvature vanishes identically exactly when $\partial_u\partial_v\log\rho$ vanishes identically.
-
-Sort the sampled points by $u$, then read their ranks in $v$ as a permutation $\pi$. Let $I$ be its inversion count and $N$ the number of comparable pairs. Then $N=6-I$. For the flat density $\rho=1$, the 24 permutations are equally likely, and the probability vector for $I$ is
-
-$$
-\frac{1}{24}(1,3,5,6,5,3,1).
-$$
-
-## Construction
-
-Write $L_j(x)=P_j(2x-1)$ for the shifted Legendre polynomials. Take
-
-$$
-\rho_{s,t,h}(u,v)
-=1+sL_2(u)L_2(v)+L_4(u)\bigl(tL_1(v)+hL_3(v)\bigr).
-$$
-
-The parameters are real and sufficiently small so the density is positive. Each marginal is uniform, since each nonconstant polynomial in the construction has mean zero. In particular $\int\rho=1$.
-
-Let $p_k=\Pr(I=k)$. Two identities hold throughout this family.
-
-1. Reflection $u\mapsto 1-u$ preserves the density and reverses the $u$ ranks, so $p_k=p_{6-k}$.
-2. Even and odd permutations each have probability $1/2$. Indeed, on the region where both rank-coordinate lists are increasing, the signed sum of the permutation integrands is $\det[\rho(u_i,v_j)]_{i,j=1}^4$. The matrix has rank at most three because the density is a sum of three separated terms. Its determinant therefore vanishes pointwise.
-
-For the second identity, the same ordered integration region and factor of $4!$ apply to every permutation. With the two identities, $p_2=1/4-p_0$ and $p_3=1/2-2p_1$. Thus it suffices to match $p_0=1/24$ and $p_1=1/8$.
-
-## Matching both probabilities
-
-For a rank permutation $\pi$, set $\Delta=\{0<x_1<x_2<x_3<x_4<1\}$. Its probability is
-
-$$
-4!\int_{\Delta\times\Delta}\prod_{i=1}^4\rho(u_i,v_{\pi(i)})\,du\,dv .
-$$
-
-Expand the product and integrate one monomial at a time. For exponents $m_i\geq0$, the integral of $\prod_i x_i^{m_i}$ over $\Delta$ is $\prod_{j=1}^4(j+\sum_{i=1}^j m_i)^{-1}$, by successive integration. The resulting coefficients needed below are
-
-| Coefficient | $p_0$ | $p_1$ |
-| --- | ---: | ---: |
-| constant | $1/24$ | $1/8$ |
-| $s$ | $1/150$ | $1/150$ |
-| $t$ or $h$ | $0$ | $0$ |
-| $t^2$ | $1/6930$ | $1/6930$ |
-| $th$ | $-1/13860$ | $2/24255$ |
-| $h^2$ | $1/41580$ | $-2/72765$ |
-
-Put $s=t^2a$ and $h=tb$. Set $G_k(a,b,t)=(p_k-p_k(0,0,0))/t^2$ after the substitution. Each quotient extends to a polynomial at $t=0$. The table gives $G_0=G_1=0$ at $(a,b,t)=(-5/231,0,0)$. The Jacobian of $(G_0,G_1)$ in $(a,b)$ there is
-
-$$
-\begin{pmatrix}
-1/150 & -1/13860 \\
-1/150 & 2/24255
-\end{pmatrix}.
-$$
-
-Its determinant is $1/(150\cdot6468)$. The analytic implicit function theorem supplies $a(t)$ and $b(t)$ near zero, with $a(0)=-5/231$ and $b(0)=0$, giving the two desired probabilities exactly. Reflection of $v$ changes $(t,h)$ to $(-t,-h)$ and replaces $I$ by $6-I$. The $u$ symmetry already preserves that count distribution, so the quotients are even in $t$. Local uniqueness then gives $a(t)=a(0)+O(t^2)$ and $b(t)=O(t^2)$.
-
-Along the resulting branch the mixed derivative of $\log\rho$ is
-
-$$
-\partial_u\partial_v\log\rho=2tL'_4(u)+O(t^2).
-$$
-
-Choose an interior $u$ with $L'_4(u)\ne0$. The mixed derivative there is nonzero for all sufficiently small nonzero $t$. This gives curved metrics whose comparable-pair count has the flat distribution.
-
-## A finer statistic distinguishes the examples
-
-Consider the event that the four-point order, up to relabelling, is a chain, a four-element order with three incomparable elements below a common maximum, its dual, two disjoint two-element chains, a three-element chain with an isolated point, a complete two-by-two bipartite order, or an antichain. The corresponding rank permutations are $1234,1432,2143,2341,3214,3412,4123,4321$, with $2341$ and $4123$ representing the same three-element chain with an isolated point. The event has flat probability $1/3$. In the constructed family, it has probability
-
-$$
-\frac13+\frac{2}{3465}t^2+O(t^4).
-$$
-
-The script checks the coefficients of $s$ and $t^2$ in the event before substitution. The eight permutations form the set in Theorem 7 of Chan, Král’, Noel, Pehova, Sharifzadeh, and Volec's [Characterization of quasirandom permutations by a pattern sum](https://arxiv.org/abs/1909.11027). The count statistic loses information that their four-point test uses.
-
-## Reproduce the algebra
-
-Run **python3 verify.py** with Python 3. The script uses only the standard library. It enumerates the sample permutations, integrates the monomials with rational arithmetic, and checks the displayed coefficients, the symmetry and parity identities, and the finer statistic.
-
-## Related work
-
-- Roy, Sinha, and Surya studied curvature corrections for chain abundances in [The Discrete Geometry of a Small Causal Diamond](https://arxiv.org/abs/1212.0631).
-- Král’ and Pikhurko showed that the full set of four-point permutation densities determines the uniform permuton in [Quasirandom permutations are characterized by 4-point densities](https://arxiv.org/abs/1205.3074).
-- Desai's [Finite forcibility of the uniform permutation graphon](https://doi.org/10.5281/zenodo.25521088) reports a four-vertex match in a broader graphon class. Its abstract describes a construction with induced five-cycles. The construction here stays within smooth positive coordinate densities and matches the pair count.
+These AI-assisted research notes have not been peer reviewed. Priority is unconfirmed. Whether one nonuniform distribution can match the independent count laws at every sample size remains open here.
